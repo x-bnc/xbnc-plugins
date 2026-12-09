@@ -1,0 +1,370 @@
+{
+  "plugins": [
+    {
+      "id": "agenda",
+      "version": "1.0.0",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/agenda-1.0.0.wasm",
+      "sha256": "be115086e39b755cf41a5a7721b05a3290f9c0d9d376a902316661bb41c149cb",
+      "size": 58284,
+      "manifest": {
+        "abi": 1,
+        "author": "xBNC",
+        "description": "A calendar for each channel, with reminders before each event: !event add 12/24 8pm Dinner, !events.",
+        "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/agenda",
+        "id": "agenda",
+        "name": "Agenda",
+        "permissions": [
+          "send",
+          "timer"
+        ],
+        "settings": [
+          {
+            "default": "Europe/Madrid",
+            "help": "For the dates people write and the ones shown: Europe/Madrid, America/New_York, America/Argentina/Buenos_Aires, UTC or a difference such as -3.",
+            "key": "timezone",
+            "label": "Time zone",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": false,
+            "help": "Off: month first (12/24), with a 12-hour clock. A first number above 12 is always the day.",
+            "key": "day_first",
+            "label": "Day before month (24/12)",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": "60, 10",
+            "help": "Separated by commas, for example 1440, 60, 10. Also one when it starts.",
+            "key": "remind_before",
+            "label": "Reminders (minutes before)",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": true,
+            "help": "Off: only you (and /msg *agenda).",
+            "key": "public",
+            "label": "Other people can add events",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": null,
+            "help": "One per line. Empty: all your channels.",
+            "key": "channels",
+            "label": "Channels",
+            "max": null,
+            "min": null,
+            "type": "lines"
+          },
+          {
+            "default": 30,
+            "help": "",
+            "key": "max_events",
+            "label": "Most events per channel",
+            "max": 100,
+            "min": 1,
+            "type": "int"
+          },
+          {
+            "default": "",
+            "help": "!event, !evento, !events, !eventos and !agenda always work.",
+            "key": "trigger",
+            "label": "Extra command",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": "",
+            "help": "Empty: your language in xBNC. Or es / en.",
+            "key": "lang",
+            "label": "Language of the answers",
+            "max": null,
+            "min": null,
+            "type": "text"
+          }
+        ],
+        "timer_secs": 30,
+        "translations": {
+          "es": {
+            "description": "Agenda para cada canal, con avisos antes de cada evento: !evento añadir 12/24 20:00 Cena, !eventos.",
+            "name": "Agenda",
+            "settings": {
+              "channels": {
+                "help": "Uno por línea. Vacío: todos tus canales.",
+                "label": "Canales"
+              },
+              "day_first": {
+                "help": "Desactivado: primero el mes (12/24), con reloj de 12 horas. Un primer número mayor que 12 es siempre el día.",
+                "label": "Día antes que el mes (24/12)"
+              },
+              "lang": {
+                "help": "Vacío: tu idioma en xBNC. O es / en.",
+                "label": "Idioma de las respuestas"
+              },
+              "max_events": {
+                "label": "Máximo de eventos por canal"
+              },
+              "public": {
+                "help": "Desactivado: solo tú (y /msg *agenda).",
+                "label": "Otras personas pueden añadir eventos"
+              },
+              "remind_before": {
+                "help": "Separados por comas, por ejemplo 1440, 60, 10. También uno cuando empieza.",
+                "label": "Avisos (minutos antes)"
+              },
+              "timezone": {
+                "help": "Para las fechas que se escriben y las que se muestran: Europe/Madrid, America/New_York, America/Argentina/Buenos_Aires, UTC o una diferencia como -3.",
+                "label": "Zona horaria"
+              },
+              "trigger": {
+                "help": "!event, !evento, !events, !eventos y !agenda funcionan siempre.",
+                "label": "Comando adicional"
+              }
+            },
+            "usage": "En un canal: !evento añadir 12/24 20:00 Cena de Navidad (también hoy, mañana, viernes, 12/24/2026, 2026-12-24; 20:00 u 8:30 pm), !eventos, !evento 2 (detalles), !evento borrar 2 (quien lo añadió, o tú).\nLos avisos llegan al canal los minutos antes que pongas en el panel y cuando empieza.\n/msg *agenda list, /msg *agenda #canal add 12/24 20:00 Cena, /msg *agenda #canal del 2."
+          }
+        },
+        "usage": "In a channel: !event add 12/24 8pm Christmas dinner (also today, tomorrow, friday, 12/24/2026, 2026-12-24; 20:00 or 8:30 pm), !events, !event 2 (details), !event del 2 (whoever added it, or you).\nReminders go to the channel at the minutes set in the panel and when the event starts.\n/msg *agenda list, /msg *agenda #channel add 12/24 8pm Dinner, /msg *agenda #channel del 2.",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "calc",
+      "version": "1.0.0",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/calc-1.0.0.wasm",
+      "sha256": "c31df5e1cfb640899f512aebffa25bc5d0a3d8d110242c2100ad8752b25187c6",
+      "size": 33211,
+      "manifest": {
+        "abi": 1,
+        "author": "xBNC",
+        "description": "Calculator and unit converter: !calc 2*(3+4), !calc 15% of 230, !calc 5 km in mi.",
+        "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/calc",
+        "id": "calc",
+        "name": "Calculator",
+        "permissions": [
+          "send"
+        ],
+        "settings": [
+          {
+            "default": "",
+            "help": "!calc and !calcula always work.",
+            "key": "trigger",
+            "label": "Extra command",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": true,
+            "help": "",
+            "key": "in_queries",
+            "label": "Answer in private messages",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": "",
+            "help": "Empty: your language in xBNC. Or es / en.",
+            "key": "lang",
+            "label": "Language of the answers",
+            "max": null,
+            "min": null,
+            "type": "text"
+          }
+        ],
+        "translations": {
+          "es": {
+            "description": "Calculadora y conversor de unidades: !calc 2*(3+4), !calc 15% de 230, !calc 5 km en mi.",
+            "name": "Calculadora",
+            "settings": {
+              "in_queries": {
+                "label": "Responder en privados"
+              },
+              "lang": {
+                "help": "Vacío: tu idioma en xBNC. O es / en.",
+                "label": "Idioma de las respuestas"
+              },
+              "trigger": {
+                "help": "!calc y !calcula funcionan siempre.",
+                "label": "Comando adicional"
+              }
+            },
+            "usage": "En un canal o privado: !calc 2*(3+4)^2, !calc 15% de 230, !calc 200 + 10%, !calc sqrt(2), !calc 5 km en mi, !calc 100 f a c. También !calcula.\nFunciones: sqrt abs round floor ceil min max pow ln log exp sin cos tan; constantes pi y e.\nUnidades: longitud, peso, volumen, temperatura, velocidad, datos, tiempo y superficie.\n/msg *calc 2+2 te responde solo a ti."
+          }
+        },
+        "usage": "In a channel or private message: !calc 2*(3+4)^2, !calc 15% of 230, !calc 200 + 10%, !calc sqrt(2), !calc 5 km in mi, !calc 100 f to c. Also !calcula.\nFunctions: sqrt abs round floor ceil min max pow ln log exp sin cos tan; constants pi and e.\nUnits: length, mass, volume, temperature, speed, data, time and area.\n/msg *calc 2+2 answers only to you.",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "github",
+      "version": "1.0.0",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/github-1.0.0.wasm",
+      "sha256": "73372dd35869b77509c21d16d3824bcbc7533ec8c66f234042fac55ce940a700",
+      "size": 64073,
+      "manifest": {
+        "abi": 1,
+        "author": "xBNC",
+        "description": "GitHub activity in your channels (releases, issues, pull requests, pushes) and !gh owner/repo#12 to look at a repository, issue or pull request.",
+        "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/github",
+        "http_domains": [
+          "api.github.com"
+        ],
+        "id": "github",
+        "name": "GitHub",
+        "permissions": [
+          "send",
+          "timer",
+          "http"
+        ],
+        "settings": [
+          {
+            "default": null,
+            "help": "One per line: channel and repository, for example #xbnc-dev x-bnc/xbnc. Up to 10.",
+            "key": "repos",
+            "label": "Repositories",
+            "max": null,
+            "min": null,
+            "type": "lines"
+          },
+          {
+            "default": 10,
+            "help": "GitHub allows 60 queries an hour per server: 5 repositories every 5 minutes, or 10 every 10.",
+            "key": "interval",
+            "label": "Minutes between checks",
+            "max": 1440,
+            "min": 5,
+            "type": "int"
+          },
+          {
+            "default": true,
+            "help": "",
+            "key": "show_releases",
+            "label": "New releases",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": true,
+            "help": "",
+            "key": "show_issues",
+            "label": "Issues opened, closed and reopened",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": true,
+            "help": "",
+            "key": "show_prs",
+            "label": "Pull requests opened, merged and closed",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": true,
+            "help": "",
+            "key": "show_push",
+            "label": "Pushes (new commits)",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": false,
+            "help": "",
+            "key": "show_stars",
+            "label": "Stars and forks",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": true,
+            "help": "",
+            "key": "in_queries",
+            "label": "Answer !gh in private messages",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": "",
+            "help": "!gh and !github always work.",
+            "key": "trigger",
+            "label": "Extra command",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": "",
+            "help": "Empty: your language in xBNC. Or es / en.",
+            "key": "lang",
+            "label": "Language of the answers",
+            "max": null,
+            "min": null,
+            "type": "text"
+          }
+        ],
+        "timer_secs": 30,
+        "translations": {
+          "es": {
+            "description": "La actividad de GitHub en tus canales (versiones, issues, pull requests, commits) y !gh dueño/repo#12 para ver un repositorio, una issue o un pull request.",
+            "name": "GitHub",
+            "settings": {
+              "in_queries": {
+                "label": "Responder a !gh en privados"
+              },
+              "interval": {
+                "help": "GitHub permite 60 consultas por hora y servidor: 5 repositorios cada 5 minutos, o 10 cada 10.",
+                "label": "Minutos entre comprobaciones"
+              },
+              "lang": {
+                "help": "Vacío: tu idioma en xBNC. O es / en.",
+                "label": "Idioma de las respuestas"
+              },
+              "repos": {
+                "help": "Uno por línea: canal y repositorio, por ejemplo #xbnc-dev x-bnc/xbnc. Hasta 10.",
+                "label": "Repositorios"
+              },
+              "show_issues": {
+                "label": "Issues abiertas, cerradas y reabiertas"
+              },
+              "show_prs": {
+                "label": "Pull requests abiertos, fusionados y cerrados"
+              },
+              "show_push": {
+                "label": "Commits nuevos"
+              },
+              "show_releases": {
+                "label": "Versiones nuevas"
+              },
+              "show_stars": {
+                "label": "Estrellas y forks"
+              },
+              "trigger": {
+                "help": "!gh y !github funcionan siempre.",
+                "label": "Comando adicional"
+              }
+            },
+            "usage": "Configura los repositorios en el panel: uno por línea, «#canal dueño/repo». Allí se publican las versiones nuevas, las issues, los pull requests y los commits.\nEn un canal o privado: !gh dueño/repo (el repositorio), !gh dueño/repo#12 (una issue o pull request), !gh #12 (en el repositorio del canal). También !github.\n/msg *github list, /msg *github check, /msg *github dueño/repo#12."
+          }
+        },
+        "usage": "Set the repositories in the panel: one per line, \"#channel owner/repo\". New releases, issues, pull requests and pushes are posted there.\nIn a channel or private message: !gh owner/repo (the repository), !gh owner/repo#12 (an issue or pull request), !gh #12 (in the channel's repository). Also !github.\n/msg *github list, /msg *github check, /msg *github owner/repo#12.",
+        "version": "1.0.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "version": "1.0.0",
+  "description": "GitHub activity in your channels (releases, issues, pull requests, pushes) and !gh owner/repo#12 to look at a repository, issue or pull request.",
+  "usage": "Set the repositories in the panel: one per line, \"#channel owner/repo\". New releases, issues, pull requests and pushes are posted there.\nIn a channel or private message: !gh owner/repo (the repository), !gh owner/repo#12 (an issue or pull request), !gh #12 (in the channel's repository). Also !github.\n/msg *github list, /msg *github check, /msg *github owner/repo#12.",
+  "author": "xBNC",
+  "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/github",
+  "permissions": ["send", "timer", "http"],
+  "http_domains": ["api.github.com"],
+  "timer_secs": 30,
+  "settings": [
+    { "key": "repos", "type": "lines", "label": "Repositories", "help": "One per line: channel and repository, for example #xbnc-dev x-bnc/xbnc. Up to 10." },
+    { "key": "interval", "type": "int", "label": "Minutes between checks", "help": "GitHub allows 60 queries an hour per server: 5 repositories every 5 minutes, or 10 every 10.", "min": 5, "max": 1440, "default": 10 },
+    { "key": "show_releases", "type": "bool", "label": "New releases", "default": true },
+    { "key": "show_issues", "type": "bool", "label": "Issues opened, closed and reopened", "default": true },
+    { "key": "show_prs", "type": "bool", "label": "Pull requests opened, merged and closed", "default": true },
+    { "key": "show_push", "type": "bool", "label": "Pushes (new commits)", "default": true },
+    { "key": "show_stars", "type": "bool", "label": "Stars and forks", "default": false },
+    { "key": "in_queries", "type": "bool", "label": "Answer !gh in private messages", "default": true },
+    { "key": "trigger", "type": "text", "label": "Extra command", "help": "!gh and !github always work.", "default": "" },
+    { "key": "lang", "type": "text", "label": "Language of the answers", "help": "Empty: your language in xBNC. Or es / en.", "default": "" }
+  ],
+  "translations": {
+    "es": {
+      "name": "GitHub",
+      "description": "La actividad de GitHub en tus canales (versiones, issues, pull requests, commits) y !gh dueño/repo#12 para ver un repositorio, una issue o un pull request.",
+      "usage": "Configura los repositorios en el panel: uno por línea, «#canal dueño/repo». Allí se publican las versiones nuevas, las issues, los pull requests y los commits.\nEn un canal o privado: !gh dueño/repo (el repositorio), !gh dueño/repo#12 (una issue o pull request), !gh #12 (en el repositorio del canal). También !github.\n/msg *github list, /msg *github check, /msg *github dueño/repo#12.",
+      "settings": {
+        "repos": { "label": "Repositorios", "help": "Uno por línea: canal y repositorio, por ejemplo #xbnc-dev x-bnc/xbnc. Hasta 10." },
+        "interval": { "label": "Minutos entre comprobaciones", "help": "GitHub permite 60 consultas por hora y servidor: 5 repositorios cada 5 minutos, o 10 cada 10." },
+        "show_releases": { "label": "Versiones nuevas" },
+        "show_issues": { "label": "Issues abiertas, cerradas y reabiertas" },
+        "show_prs": { "label": "Pull requests abiertos, fusionados y cerrados" },
+        "show_push": { "label": "Commits nuevos" },
+        "show_stars": { "label": "Estrellas y forks" },
+        "in_queries": { "label": "Responder a !gh en privados" },
+        "trigger": { "label": "Comando adicional", "help": "!gh y !github funcionan siempre." },
+        "lang": { "label": "Idioma de las respuestas", "help": "Vacío: tu idioma en xBNC. O es / en." }
+      }
+    }
+  }
+}

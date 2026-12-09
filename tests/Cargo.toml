@@ -1,0 +1,13 @@
+[package]
+name = "xbnc-plugins-tests"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Runs the plugins of this repository inside the real xBNC plugin sandbox."
+
+# The xBNC whose sandbox the plugins are tested in: the version in
+# sdk/VERSION (the oldest one the catalogue supports).
+[dependencies]
+xbncd = { git = "https://github.com/x-bnc/xbnc", tag = "v1.1.4" }
+serde_json = "1"
+tempfile = "3"

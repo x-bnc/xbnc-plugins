@@ -1,0 +1,7 @@
+# Built plugins (the published ones live in docs/plugins/)
+/dist
+# xbncd downloaded by scripts/get-xbncd.sh
+/.tools
+/tests/target
+# Signing keys never go in the repository
+*.key

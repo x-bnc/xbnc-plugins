@@ -1,0 +1,38 @@
+{
+  "id": "agenda",
+  "name": "Agenda",
+  "version": "1.0.0",
+  "description": "A calendar for each channel, with reminders before each event: !event add 12/24 8pm Dinner, !events.",
+  "usage": "In a channel: !event add 12/24 8pm Christmas dinner (also today, tomorrow, friday, 12/24/2026, 2026-12-24; 20:00 or 8:30 pm), !events, !event 2 (details), !event del 2 (whoever added it, or you).\nReminders go to the channel at the minutes set in the panel and when the event starts.\n/msg *agenda list, /msg *agenda #channel add 12/24 8pm Dinner, /msg *agenda #channel del 2.",
+  "author": "xBNC",
+  "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/agenda",
+  "permissions": ["send", "timer"],
+  "timer_secs": 30,
+  "settings": [
+    { "key": "timezone", "type": "text", "label": "Time zone", "help": "For the dates people write and the ones shown: Europe/Madrid, America/New_York, America/Argentina/Buenos_Aires, UTC or a difference such as -3.", "default": "Europe/Madrid" },
+    { "key": "day_first", "type": "bool", "label": "Day before month (24/12)", "help": "Off: month first (12/24), with a 12-hour clock. A first number above 12 is always the day.", "default": false },
+    { "key": "remind_before", "type": "text", "label": "Reminders (minutes before)", "help": "Separated by commas, for example 1440, 60, 10. Also one when it starts.", "default": "60, 10" },
+    { "key": "public", "type": "bool", "label": "Other people can add events", "help": "Off: only you (and /msg *agenda).", "default": true },
+    { "key": "channels", "type": "lines", "label": "Channels", "help": "One per line. Empty: all your channels." },
+    { "key": "max_events", "type": "int", "label": "Most events per channel", "min": 1, "max": 100, "default": 30 },
+    { "key": "trigger", "type": "text", "label": "Extra command", "help": "!event, !evento, !events, !eventos and !agenda always work.", "default": "" },
+    { "key": "lang", "type": "text", "label": "Language of the answers", "help": "Empty: your language in xBNC. Or es / en.", "default": "" }
+  ],
+  "translations": {
+    "es": {
+      "name": "Agenda",
+      "description": "Agenda para cada canal, con avisos antes de cada evento: !evento añadir 12/24 20:00 Cena, !eventos.",
+      "usage": "En un canal: !evento añadir 12/24 20:00 Cena de Navidad (también hoy, mañana, viernes, 12/24/2026, 2026-12-24; 20:00 u 8:30 pm), !eventos, !evento 2 (detalles), !evento borrar 2 (quien lo añadió, o tú).\nLos avisos llegan al canal los minutos antes que pongas en el panel y cuando empieza.\n/msg *agenda list, /msg *agenda #canal add 12/24 20:00 Cena, /msg *agenda #canal del 2.",
+      "settings": {
+        "timezone": { "label": "Zona horaria", "help": "Para las fechas que se escriben y las que se muestran: Europe/Madrid, America/New_York, America/Argentina/Buenos_Aires, UTC o una diferencia como -3." },
+        "day_first": { "label": "Día antes que el mes (24/12)", "help": "Desactivado: primero el mes (12/24), con reloj de 12 horas. Un primer número mayor que 12 es siempre el día." },
+        "remind_before": { "label": "Avisos (minutos antes)", "help": "Separados por comas, por ejemplo 1440, 60, 10. También uno cuando empieza." },
+        "public": { "label": "Otras personas pueden añadir eventos", "help": "Desactivado: solo tú (y /msg *agenda)." },
+        "channels": { "label": "Canales", "help": "Uno por línea. Vacío: todos tus canales." },
+        "max_events": { "label": "Máximo de eventos por canal" },
+        "trigger": { "label": "Comando adicional", "help": "!event, !evento, !events, !eventos y !agenda funcionan siempre." },
+        "lang": { "label": "Idioma de las respuestas", "help": "Vacío: tu idioma en xBNC. O es / en." }
+      }
+    }
+  }
+}

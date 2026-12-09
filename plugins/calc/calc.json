@@ -1,0 +1,27 @@
+{
+  "id": "calc",
+  "name": "Calculator",
+  "version": "1.0.0",
+  "description": "Calculator and unit converter: !calc 2*(3+4), !calc 15% of 230, !calc 5 km in mi.",
+  "usage": "In a channel or private message: !calc 2*(3+4)^2, !calc 15% of 230, !calc 200 + 10%, !calc sqrt(2), !calc 5 km in mi, !calc 100 f to c. Also !calcula.\nFunctions: sqrt abs round floor ceil min max pow ln log exp sin cos tan; constants pi and e.\nUnits: length, mass, volume, temperature, speed, data, time and area.\n/msg *calc 2+2 answers only to you.",
+  "author": "xBNC",
+  "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/calc",
+  "permissions": ["send"],
+  "settings": [
+    { "key": "trigger", "type": "text", "label": "Extra command", "help": "!calc and !calcula always work.", "default": "" },
+    { "key": "in_queries", "type": "bool", "label": "Answer in private messages", "default": true },
+    { "key": "lang", "type": "text", "label": "Language of the answers", "help": "Empty: your language in xBNC. Or es / en.", "default": "" }
+  ],
+  "translations": {
+    "es": {
+      "name": "Calculadora",
+      "description": "Calculadora y conversor de unidades: !calc 2*(3+4), !calc 15% de 230, !calc 5 km en mi.",
+      "usage": "En un canal o privado: !calc 2*(3+4)^2, !calc 15% de 230, !calc 200 + 10%, !calc sqrt(2), !calc 5 km en mi, !calc 100 f a c. También !calcula.\nFunciones: sqrt abs round floor ceil min max pow ln log exp sin cos tan; constantes pi y e.\nUnidades: longitud, peso, volumen, temperatura, velocidad, datos, tiempo y superficie.\n/msg *calc 2+2 te responde solo a ti.",
+      "settings": {
+        "trigger": { "label": "Comando adicional", "help": "!calc y !calcula funcionan siempre." },
+        "in_queries": { "label": "Responder en privados" },
+        "lang": { "label": "Idioma de las respuestas", "help": "Vacío: tu idioma en xBNC. O es / en." }
+      }
+    }
+  }
+}

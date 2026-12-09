@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plugins:
+    name: Build and test the plugins
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang lld
+      - name: xbncd (the version in sdk/VERSION, checked against its SHA-256)
+        run: scripts/get-xbncd.sh
+      - name: Build and check every plugin in xBNC's sandbox
+        run: make check
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            tests/target
+          key: tests-${{ hashFiles('tests/Cargo.lock') }}
+      - name: Tests (each plugin in the real sandbox, the manifests and the published catalogue)
+        working-directory: tests
+        run: cargo test --locked
+      - name: Shell scripts
+        run: shellcheck scripts/*.sh
