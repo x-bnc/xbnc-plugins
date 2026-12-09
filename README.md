@@ -14,7 +14,9 @@ The 18 official plugins (trivia, polls, reminders, weather…) come with xBNC it
 
 Plugins are installed by a **superadministrator** and then each user turns them on for their networks in *Networks → the network → Modules*. Two ways:
 
-**From the catalogue (one click, with updates).** Turn the catalogue on once: add this to `/etc/xbnc/xbnc.toml` and restart xBNC (`sudo systemctl restart xbnc`). The public key is in [catalog.pub](catalog.pub) and on the [catalogue page](https://x-bnc.github.io/xbnc-plugins/).
+**From the catalogue (one click, with updates).** From xBNC **1.1.5** on, this catalogue is turned on already: open *Plugins → Catalog* and install. A number next to *Plugins* in the menu tells you when there are new plugins or new versions.
+
+With xBNC **1.1.4**, turn it on once: add this to `/etc/xbnc/xbnc.toml` and restart xBNC (`sudo systemctl restart xbnc`). The public key is in [catalog.pub](catalog.pub) and on the [catalogue page](https://x-bnc.github.io/xbnc-plugins/).
 
 ```toml
 [catalog]
@@ -22,7 +24,7 @@ url = "https://x-bnc.github.io/xbnc-plugins/index.json"
 public_key = "THE KEY IN catalog.pub"
 ```
 
-Then the **Catalog** of the panel's *Plugins* page lists these plugins and installs them with one click. xBNC checks the catalogue's signature and each file's SHA-256 before installing it, and updates the installed plugins when there is a new version. Future versions of xBNC will have this catalogue turned on already.
+Then the **Catalog** of the panel's *Plugins* page lists these plugins and installs them with one click. xBNC checks the catalogue's signature and each file's SHA-256 before installing it, and updates the installed plugins when there is a new version.
 
 **By hand.** Download the `.wasm` from the [catalogue page](https://x-bnc.github.io/xbnc-plugins/) and install it in *Plugins → Install plugin*.
 
@@ -57,6 +59,10 @@ git add docs catalog.pub && git commit -m "Publish the catalogue" && git push
 ```
 
 GitHub Pages serves `docs/` (*Settings → Pages → Deploy from a branch → main, /docs*). A published version is never replaced: raise `version` in the plugin's `.json` to publish a change.
+
+## Support the project
+
+xBNC and these plugins are free software. If they are useful to you, a donation helps keep them going: [Donate with PayPal](https://www.paypal.com/donate/?hosted_button_id=F5QRSQMDFXL28) · [Buy me a coffee](https://buymeacoffee.com/unixfool).
 
 ## License
 

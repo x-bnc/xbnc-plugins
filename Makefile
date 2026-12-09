@@ -20,7 +20,7 @@ HEADERS = sdk/xbnc_plugin.h sdk/xbnc_util.h common/xp.h
 all: $(WASM)
 
 .SECONDEXPANSION:
-dist/%.wasm: plugins/$$*/$$*.c plugins/$$*/$$*.json $(HEADERS)
+dist/%.wasm: plugins/$$*/$$*.c plugins/$$*/$$*.json $(HEADERS) | deps
 	@mkdir -p dist
 	$(CC) $(CFLAGS) -o dist/$*.raw.wasm plugins/$*/$*.c
 	$(XBNCD) plugin pack dist/$*.raw.wasm plugins/$*/$*.json -o $@
@@ -30,10 +30,17 @@ dist/%.wasm: plugins/$$*/$$*.c plugins/$$*/$$*.json $(HEADERS)
 check: all
 	@for w in $(WASM); do echo "== $$w"; $(XBNCD) plugin check $$w || exit 1; done
 
+# clang and its WebAssembly linker, with the command that installs what is
+# missing (Debian and Ubuntu package names).
+deps:
+	@command -v $(CC) >/dev/null || { echo "$(CC) not found. Install it: sudo apt install clang lld"; exit 1; }
+	@ld=$$($(CC) -print-prog-name=wasm-ld); command -v "$$ld" >/dev/null || \
+	  { v=$$($(CC) -dumpversion | cut -d. -f1); echo "wasm-ld (the WebAssembly linker for $(CC) $$v) not found. Install it: sudo apt install lld-$$v"; exit 1; }
+
 tools:
 	scripts/get-xbncd.sh
 
 clean:
 	rm -rf dist
 
-.PHONY: all check tools clean
+.PHONY: all check deps tools clean
