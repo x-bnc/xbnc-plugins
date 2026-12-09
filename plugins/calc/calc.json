@@ -1,7 +1,7 @@
 {
   "id": "calc",
   "name": "Calculator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Calculator and unit converter: !calc 2*(3+4), !calc 15% of 230, !calc 5 km in mi.",
   "usage": "In a channel or private message: !calc 2*(3+4)^2, !calc 15% of 230, !calc 200 + 10%, !calc sqrt(2), !calc 5 km in mi, !calc 100 f to c. Also !calcula.\nFunctions: sqrt abs round floor ceil min max pow ln log exp sin cos tan; constants pi and e.\nUnits: length, mass, volume, temperature, speed, data, time and area.\n/msg *calc 2+2 answers only to you.",
   "author": "xBNC",

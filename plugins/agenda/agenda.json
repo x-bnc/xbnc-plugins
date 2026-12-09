@@ -1,7 +1,7 @@
 {
   "id": "agenda",
   "name": "Agenda",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A calendar for each channel, with reminders before each event: !event add 12/24 8pm Dinner, !events.",
   "usage": "In a channel: !event add 12/24 8pm Christmas dinner (also today, tomorrow, friday, 12/24/2026, 2026-12-24; 20:00 or 8:30 pm), !events, !event 2 (details), !event del 2 (whoever added it, or you).\nReminders go to the channel at the minutes set in the panel and when the event starts.\n/msg *agenda list, /msg *agenda #channel add 12/24 8pm Dinner, /msg *agenda #channel del 2.",
   "author": "xBNC",

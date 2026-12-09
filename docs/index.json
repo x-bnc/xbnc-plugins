@@ -2,9 +2,9 @@
   "plugins": [
     {
       "id": "agenda",
-      "version": "1.0.0",
-      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/agenda-1.0.0.wasm",
-      "sha256": "be115086e39b755cf41a5a7721b05a3290f9c0d9d376a902316661bb41c149cb",
+      "version": "1.0.1",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/agenda-1.0.1.wasm",
+      "sha256": "f9341a2c281259369c1347c3b572d37eb4ab0037cef57c45d4f73fb62729715e",
       "size": 58284,
       "manifest": {
         "abi": 1,
@@ -133,14 +133,14 @@
           }
         },
         "usage": "In a channel: !event add 12/24 8pm Christmas dinner (also today, tomorrow, friday, 12/24/2026, 2026-12-24; 20:00 or 8:30 pm), !events, !event 2 (details), !event del 2 (whoever added it, or you).\nReminders go to the channel at the minutes set in the panel and when the event starts.\n/msg *agenda list, /msg *agenda #channel add 12/24 8pm Dinner, /msg *agenda #channel del 2.",
-        "version": "1.0.0"
+        "version": "1.0.1"
       }
     },
     {
       "id": "calc",
-      "version": "1.0.0",
-      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/calc-1.0.0.wasm",
-      "sha256": "c31df5e1cfb640899f512aebffa25bc5d0a3d8d110242c2100ad8752b25187c6",
+      "version": "1.0.1",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/calc-1.0.1.wasm",
+      "sha256": "20a305e9717e0418dd03a0c0d2d9d890c81b00a88aaf36ed89e759188edc13f4",
       "size": 33211,
       "manifest": {
         "abi": 1,
@@ -202,14 +202,14 @@
           }
         },
         "usage": "In a channel or private message: !calc 2*(3+4)^2, !calc 15% of 230, !calc 200 + 10%, !calc sqrt(2), !calc 5 km in mi, !calc 100 f to c. Also !calcula.\nFunctions: sqrt abs round floor ceil min max pow ln log exp sin cos tan; constants pi and e.\nUnits: length, mass, volume, temperature, speed, data, time and area.\n/msg *calc 2+2 answers only to you.",
-        "version": "1.0.0"
+        "version": "1.0.1"
       }
     },
     {
       "id": "github",
-      "version": "1.0.0",
-      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/github-1.0.0.wasm",
-      "sha256": "73372dd35869b77509c21d16d3824bcbc7533ec8c66f234042fac55ce940a700",
+      "version": "1.0.1",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/github-1.0.1.wasm",
+      "sha256": "a520025cb49dfadd3f2b71b7e86b2fcb062e1777f7c87df8af2578ca76232018",
       "size": 64073,
       "manifest": {
         "abi": 1,
@@ -363,7 +363,7 @@
           }
         },
         "usage": "Set the repositories in the panel: one per line, \"#channel owner/repo\". New releases, issues, pull requests and pushes are posted there.\nIn a channel or private message: !gh owner/repo (the repository), !gh owner/repo#12 (an issue or pull request), !gh #12 (in the channel's repository). Also !github.\n/msg *github list, /msg *github check, /msg *github owner/repo#12.",
-        "version": "1.0.0"
+        "version": "1.0.1"
       }
     }
   ]
