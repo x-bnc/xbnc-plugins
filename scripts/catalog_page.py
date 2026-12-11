@@ -89,7 +89,7 @@ footer {{ color: var(--muted); font-size: .85rem; margin-top: 3rem; }}
 <nav><a href="#en">English</a><a href="#es">Español</a><a href="https://github.com/x-bnc/xbnc-plugins">GitHub</a></nav>
 {section("en")}
 {section("es")}
-<footer>xBNC - <a href="https://xbnc.org">https://xbnc.org</a> · <a href="index.json">index.json</a> · <a href="index.json.sig">index.json.sig</a> · <a href="https://www.paypal.com/donate/?hosted_button_id=F5QRSQMDFXL28">PayPal</a> · <a href="https://buymeacoffee.com/unixfool">Buy me a coffee</a></footer>
+<footer>xBNC - <a href="https://xbnc.org">https://xbnc.org</a> · <a href="index.json">index.json</a> · <a href="index.json.sig">index.json.sig</a> · <a href="https://www.paypal.com/donate/?hosted_button_id=F5QRSQMDFXL28">Donate with PayPal</a></footer>
 </main>
 </body>
 </html>

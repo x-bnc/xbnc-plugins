@@ -62,7 +62,7 @@ GitHub Pages serves `docs/` (*Settings → Pages → Deploy from a branch → ma
 
 ## Support the project
 
-xBNC and these plugins are free software. If they are useful to you, a donation helps keep them going: [Donate with PayPal](https://www.paypal.com/donate/?hosted_button_id=F5QRSQMDFXL28) · [Buy me a coffee](https://buymeacoffee.com/unixfool).
+xBNC and these plugins are free software. If they are useful to you, a [donation with PayPal](https://www.paypal.com/donate/?hosted_button_id=F5QRSQMDFXL28) helps keep them going.
 
 ## License
 
