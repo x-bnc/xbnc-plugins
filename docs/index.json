@@ -206,6 +206,92 @@
       }
     },
     {
+      "id": "currency",
+      "version": "1.0.0",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/currency-1.0.0.wasm",
+      "sha256": "a84862411b2752da61bec006b83fae5d6db3b91985895fa07a54d68280c25ee5",
+      "size": 36691,
+      "manifest": {
+        "abi": 1,
+        "author": "xBNC",
+        "description": "Converts between more than 200 currencies with the daily rates of central banks: !fx 100 usd eur.",
+        "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/currency",
+        "http_domains": [
+          "api.frankfurter.dev"
+        ],
+        "id": "currency",
+        "name": "Currency converter",
+        "permissions": [
+          "send",
+          "http"
+        ],
+        "settings": [
+          {
+            "default": "EUR",
+            "help": "The one used when only one currency is written (!fx usd). For example EUR or MXN.",
+            "key": "to",
+            "label": "Default currency",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": true,
+            "help": "",
+            "key": "in_queries",
+            "label": "Answer in private messages",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": "",
+            "help": "!fx, !currency and !cambio always work.",
+            "key": "trigger",
+            "label": "Extra command",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": "",
+            "help": "Empty: your language in xBNC. Or es / en.",
+            "key": "lang",
+            "label": "Language of the answers",
+            "max": null,
+            "min": null,
+            "type": "text"
+          }
+        ],
+        "translations": {
+          "es": {
+            "description": "Convierte entre más de 200 monedas con los tipos de cambio diarios de los bancos centrales: !fx 100 usd eur.",
+            "name": "Conversor de monedas",
+            "settings": {
+              "in_queries": {
+                "label": "Responder en privados"
+              },
+              "lang": {
+                "help": "Vacío: tu idioma en xBNC. O es / en.",
+                "label": "Idioma de las respuestas"
+              },
+              "to": {
+                "help": "La que se usa cuando solo se escribe una moneda (!fx usd). Por ejemplo EUR o MXN.",
+                "label": "Moneda por defecto"
+              },
+              "trigger": {
+                "help": "!fx, !currency y !cambio funcionan siempre.",
+                "label": "Comando adicional"
+              }
+            },
+            "usage": "En un canal o privado: !fx 100 usd eur, !fx 100 usd a eur, !fx 50 € a $, !fx usd (1 USD en tu moneda por defecto). También !currency y !cambio.\nMonedas: códigos de 3 letras (EUR, USD, GBP, MXN, ARS, COP…) o $ € £ ¥.\n/msg *currency 100 usd eur te responde solo a ti."
+          }
+        },
+        "usage": "In a channel or private message: !fx 100 usd eur, !fx 100 usd to eur, !fx 50 € to $, !fx usd (1 USD in your default currency). Also !currency and !cambio.\nCurrencies: 3-letter codes (EUR, USD, GBP, JPY, MXN, ARS…) or $ € £ ¥.\n/msg *currency 100 usd eur answers only to you.",
+        "version": "1.0.0"
+      }
+    },
+    {
       "id": "github",
       "version": "1.0.1",
       "url": "https://x-bnc.github.io/xbnc-plugins/plugins/github-1.0.1.wasm",
@@ -364,6 +450,286 @@
         },
         "usage": "Set the repositories in the panel: one per line, \"#channel owner/repo\". New releases, issues, pull requests and pushes are posted there.\nIn a channel or private message: !gh owner/repo (the repository), !gh owner/repo#12 (an issue or pull request), !gh #12 (in the channel's repository). Also !github.\n/msg *github list, /msg *github check, /msg *github owner/repo#12.",
         "version": "1.0.1"
+      }
+    },
+    {
+      "id": "topic",
+      "version": "1.0.0",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/topic-1.0.0.wasm",
+      "sha256": "2563011a702de04b679824e02b9646d5c3918b9826263a46b3d6ad4c3f71d7af",
+      "size": 30645,
+      "manifest": {
+        "abi": 1,
+        "author": "xBNC",
+        "description": "A channel topic made of parts: change one part (an event, a version, a notice) without retyping the whole topic, and undo.",
+        "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/topic",
+        "id": "topic",
+        "name": "Topic in parts",
+        "permissions": [
+          "send",
+          "raw"
+        ],
+        "settings": [
+          {
+            "default": "",
+            "help": "Where !topic works, one per line. Empty: every channel.",
+            "key": "channels",
+            "label": "Channels",
+            "max": null,
+            "min": null,
+            "type": "lines"
+          },
+          {
+            "default": "",
+            "help": "Other people who may use !topic, one nick!user@host per line, with * and ?. For example *!*@staff.example.org. Empty: only you.",
+            "key": "allowed",
+            "label": "Allowed masks",
+            "max": null,
+            "min": null,
+            "type": "lines"
+          },
+          {
+            "default": "|",
+            "help": "Between the parts. Empty: |",
+            "key": "separator",
+            "label": "Separator",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": 300,
+            "help": "In bytes. Most servers allow 300 to 390.",
+            "key": "max_length",
+            "label": "Longest topic",
+            "max": 390,
+            "min": 80,
+            "type": "int"
+          },
+          {
+            "default": "",
+            "help": "!topic and !tema always work.",
+            "key": "trigger",
+            "label": "Extra command",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": "",
+            "help": "Empty: your language in xBNC. Or es / en.",
+            "key": "lang",
+            "label": "Language of the answers",
+            "max": null,
+            "min": null,
+            "type": "text"
+          }
+        ],
+        "translations": {
+          "es": {
+            "description": "Un tema de canal hecho por partes: cambia una parte (un evento, una versión, un aviso) sin volver a escribir todo el tema, y deshaz.",
+            "name": "Tema por partes",
+            "settings": {
+              "allowed": {
+                "help": "Otras personas que pueden usar !tema, un nick!usuario@host por línea, con * y ?. Por ejemplo *!*@staff.ejemplo.org. Vacío: solo tú.",
+                "label": "Máscaras permitidas"
+              },
+              "channels": {
+                "help": "Dónde funciona !tema, uno por línea. Vacío: en todos los canales.",
+                "label": "Canales"
+              },
+              "lang": {
+                "help": "Vacío: tu idioma en xBNC. O es / en.",
+                "label": "Idioma de las respuestas"
+              },
+              "max_length": {
+                "help": "En bytes. La mayoría de servidores admiten de 300 a 390.",
+                "label": "Tema más largo"
+              },
+              "separator": {
+                "help": "Entre las partes. Vacío: |",
+                "label": "Separador"
+              },
+              "trigger": {
+                "help": "!tema y !topic funcionan siempre.",
+                "label": "Comando adicional"
+              }
+            },
+            "usage": "En un canal: !tema poner texto (la base), !tema añadir texto (una parte nueva al final), !tema quitar 2 (quita la parte 2), !tema limpiar (quita las partes), !tema deshacer (el tema de antes del último cambio), !tema (muestra las partes). También !topic, con set, add, del, clear y undo.\nTú puedes usarlo siempre; otras personas solo si su nick!usuario@host está en Máscaras permitidas. Necesitas poder cambiar el tema (normalmente, ser operador del canal).\nTambién /msg *topic #canal añadir texto."
+          }
+        },
+        "usage": "In a channel: !topic set text (the base), !topic add text (a new part at the end), !topic del 2 (removes part 2), !topic clear (removes the parts), !topic undo (the topic before the last change), !topic (shows the parts). Also !tema, with poner, añadir, quitar, limpiar and deshacer.\nYou can always use it; other people only if their nick!user@host is in Allowed masks. You need to be able to change the topic (usually channel operator).\n/msg *topic #channel add text works too.",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "wiki",
+      "version": "1.0.0",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/wiki-1.0.0.wasm",
+      "sha256": "b3dd252949bce7652f9f9c34564c2c2e9715133433875bd9ca3b9dd286672e5b",
+      "size": 22771,
+      "manifest": {
+        "abi": 1,
+        "author": "xBNC",
+        "description": "The start of a Wikipedia article in your channels: !wiki Madrid.",
+        "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/wiki",
+        "http_domains": [
+          "*.wikipedia.org"
+        ],
+        "id": "wiki",
+        "name": "Wikipedia",
+        "permissions": [
+          "send",
+          "http"
+        ],
+        "settings": [
+          {
+            "default": "",
+            "help": "The code of the Wikipedia to search: en, es, pt, fr… Empty: the language of the answers.",
+            "key": "wiki_lang",
+            "label": "Wikipedia language",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": true,
+            "help": "",
+            "key": "in_queries",
+            "label": "Answer in private messages",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": "",
+            "help": "!wiki and !wp always work.",
+            "key": "trigger",
+            "label": "Extra command",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": "",
+            "help": "Empty: your language in xBNC. Or es / en.",
+            "key": "lang",
+            "label": "Language of the answers",
+            "max": null,
+            "min": null,
+            "type": "text"
+          }
+        ],
+        "translations": {
+          "es": {
+            "description": "El comienzo de un artículo de Wikipedia en tus canales: !wiki Madrid.",
+            "name": "Wikipedia",
+            "settings": {
+              "in_queries": {
+                "label": "Responder en privados"
+              },
+              "lang": {
+                "help": "Vacío: tu idioma en xBNC. O es / en.",
+                "label": "Idioma de las respuestas"
+              },
+              "trigger": {
+                "help": "!wiki y !wp funcionan siempre.",
+                "label": "Comando adicional"
+              },
+              "wiki_lang": {
+                "help": "El código de la Wikipedia en la que buscar: es, en, pt, ca… Vacío: el idioma de las respuestas.",
+                "label": "Idioma de Wikipedia"
+              }
+            },
+            "usage": "En un canal o privado: !wiki Madrid, !wiki lenguaje de programación rust. También !wp.\n!wiki en:Madrid busca en la Wikipedia de otro idioma (en, es, pt, fr, de, it, ca, eu, gl…).\n/msg *wiki Madrid te responde solo a ti."
+          }
+        },
+        "usage": "In a channel or private message: !wiki Madrid, !wiki rust programming language. Also !wp.\n!wiki es:Madrid searches the Wikipedia of another language (en, es, pt, fr, de, it, ca, eu, gl…).\n/msg *wiki Madrid answers only to you.",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "wordgames",
+      "version": "1.0.0",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/wordgames-1.0.0.wasm",
+      "sha256": "f7536ce208316ccbf9a0915b57970ad7c0bcc9f76a87432f20fd5a215c443672",
+      "size": 36562,
+      "manifest": {
+        "abi": 1,
+        "author": "xBNC",
+        "description": "An anagram game for your channels, with points: !anagram, and whoever writes the word first wins.",
+        "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/wordgames",
+        "id": "wordgames",
+        "name": "Anagrams",
+        "permissions": [
+          "send",
+          "timer"
+        ],
+        "settings": [
+          {
+            "default": "",
+            "help": "Where it can be played, one per line. Empty: every channel.",
+            "key": "channels",
+            "label": "Channels",
+            "max": null,
+            "min": null,
+            "type": "lines"
+          },
+          {
+            "default": 60,
+            "help": "",
+            "key": "seconds",
+            "label": "Seconds per round",
+            "max": 300,
+            "min": 20,
+            "type": "int"
+          },
+          {
+            "default": "",
+            "help": "!anagram and !anagrama always work.",
+            "key": "trigger",
+            "label": "Extra command",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": "",
+            "help": "Empty: your language in xBNC. Or es / en.",
+            "key": "lang",
+            "label": "Language of the words and answers",
+            "max": null,
+            "min": null,
+            "type": "text"
+          }
+        ],
+        "timer_secs": 10,
+        "translations": {
+          "es": {
+            "description": "Un juego de anagramas para tus canales, con puntos: !anagrama, y gana quien escriba antes la palabra.",
+            "name": "Anagramas",
+            "settings": {
+              "channels": {
+                "help": "Dónde se puede jugar, uno por línea. Vacío: en todos los canales.",
+                "label": "Canales"
+              },
+              "lang": {
+                "help": "Vacío: tu idioma en xBNC. O es / en.",
+                "label": "Idioma de las palabras y las respuestas"
+              },
+              "seconds": {
+                "label": "Segundos por ronda"
+              },
+              "trigger": {
+                "help": "!anagrama y !anagram funcionan siempre.",
+                "label": "Comando adicional"
+              }
+            },
+            "usage": "En un canal: !anagrama empieza una ronda (las letras de una palabra, desordenadas); quien escriba antes la palabra gana un punto. !anagrama pista da la primera letra, !anagrama top muestra los 5 mejores del canal y !anagrama parar termina la ronda (solo tú). En inglés: !anagram, hint, top, stop.\n/msg *wordgames top #canal, /msg *wordgames borrar #canal."
+          }
+        },
+        "usage": "In a channel: !anagram starts a round (the letters of a word, mixed up); whoever writes the word first gets a point. !anagram hint gives the first letter, !anagram top shows the 5 best of the channel and !anagram stop ends the round (only you). In Spanish: !anagrama, pista, top, parar.\n/msg *wordgames top #channel, /msg *wordgames reset #channel.",
+        "version": "1.0.0"
       }
     }
   ]

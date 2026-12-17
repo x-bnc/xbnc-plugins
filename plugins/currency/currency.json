@@ -1,0 +1,30 @@
+{
+  "id": "currency",
+  "name": "Currency converter",
+  "version": "1.0.0",
+  "description": "Converts between more than 200 currencies with the daily rates of central banks: !fx 100 usd eur.",
+  "usage": "In a channel or private message: !fx 100 usd eur, !fx 100 usd to eur, !fx 50 € to $, !fx usd (1 USD in your default currency). Also !currency and !cambio.\nCurrencies: 3-letter codes (EUR, USD, GBP, JPY, MXN, ARS…) or $ € £ ¥.\n/msg *currency 100 usd eur answers only to you.",
+  "author": "xBNC",
+  "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/currency",
+  "permissions": ["send", "http"],
+  "http_domains": ["api.frankfurter.dev"],
+  "settings": [
+    { "key": "to", "type": "text", "label": "Default currency", "help": "The one used when only one currency is written (!fx usd). For example EUR or MXN.", "default": "EUR" },
+    { "key": "in_queries", "type": "bool", "label": "Answer in private messages", "default": true },
+    { "key": "trigger", "type": "text", "label": "Extra command", "help": "!fx, !currency and !cambio always work.", "default": "" },
+    { "key": "lang", "type": "text", "label": "Language of the answers", "help": "Empty: your language in xBNC. Or es / en.", "default": "" }
+  ],
+  "translations": {
+    "es": {
+      "name": "Conversor de monedas",
+      "description": "Convierte entre más de 200 monedas con los tipos de cambio diarios de los bancos centrales: !fx 100 usd eur.",
+      "usage": "En un canal o privado: !fx 100 usd eur, !fx 100 usd a eur, !fx 50 € a $, !fx usd (1 USD en tu moneda por defecto). También !currency y !cambio.\nMonedas: códigos de 3 letras (EUR, USD, GBP, MXN, ARS, COP…) o $ € £ ¥.\n/msg *currency 100 usd eur te responde solo a ti.",
+      "settings": {
+        "to": { "label": "Moneda por defecto", "help": "La que se usa cuando solo se escribe una moneda (!fx usd). Por ejemplo EUR o MXN." },
+        "in_queries": { "label": "Responder en privados" },
+        "trigger": { "label": "Comando adicional", "help": "!fx, !currency y !cambio funcionan siempre." },
+        "lang": { "label": "Idioma de las respuestas", "help": "Vacío: tu idioma en xBNC. O es / en." }
+      }
+    }
+  }
+}

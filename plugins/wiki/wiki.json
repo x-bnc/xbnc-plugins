@@ -1,0 +1,30 @@
+{
+  "id": "wiki",
+  "name": "Wikipedia",
+  "version": "1.0.0",
+  "description": "The start of a Wikipedia article in your channels: !wiki Madrid.",
+  "usage": "In a channel or private message: !wiki Madrid, !wiki rust programming language. Also !wp.\n!wiki es:Madrid searches the Wikipedia of another language (en, es, pt, fr, de, it, ca, eu, gl…).\n/msg *wiki Madrid answers only to you.",
+  "author": "xBNC",
+  "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/wiki",
+  "permissions": ["send", "http"],
+  "http_domains": ["*.wikipedia.org"],
+  "settings": [
+    { "key": "wiki_lang", "type": "text", "label": "Wikipedia language", "help": "The code of the Wikipedia to search: en, es, pt, fr… Empty: the language of the answers.", "default": "" },
+    { "key": "in_queries", "type": "bool", "label": "Answer in private messages", "default": true },
+    { "key": "trigger", "type": "text", "label": "Extra command", "help": "!wiki and !wp always work.", "default": "" },
+    { "key": "lang", "type": "text", "label": "Language of the answers", "help": "Empty: your language in xBNC. Or es / en.", "default": "" }
+  ],
+  "translations": {
+    "es": {
+      "name": "Wikipedia",
+      "description": "El comienzo de un artículo de Wikipedia en tus canales: !wiki Madrid.",
+      "usage": "En un canal o privado: !wiki Madrid, !wiki lenguaje de programación rust. También !wp.\n!wiki en:Madrid busca en la Wikipedia de otro idioma (en, es, pt, fr, de, it, ca, eu, gl…).\n/msg *wiki Madrid te responde solo a ti.",
+      "settings": {
+        "wiki_lang": { "label": "Idioma de Wikipedia", "help": "El código de la Wikipedia en la que buscar: es, en, pt, ca… Vacío: el idioma de las respuestas." },
+        "in_queries": { "label": "Responder en privados" },
+        "trigger": { "label": "Comando adicional", "help": "!wiki y !wp funcionan siempre." },
+        "lang": { "label": "Idioma de las respuestas", "help": "Vacío: tu idioma en xBNC. O es / en." }
+      }
+    }
+  }
+}

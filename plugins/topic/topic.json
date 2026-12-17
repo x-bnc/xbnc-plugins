@@ -1,0 +1,33 @@
+{
+  "id": "topic",
+  "name": "Topic in parts",
+  "version": "1.0.0",
+  "description": "A channel topic made of parts: change one part (an event, a version, a notice) without retyping the whole topic, and undo.",
+  "usage": "In a channel: !topic set text (the base), !topic add text (a new part at the end), !topic del 2 (removes part 2), !topic clear (removes the parts), !topic undo (the topic before the last change), !topic (shows the parts). Also !tema, with poner, añadir, quitar, limpiar and deshacer.\nYou can always use it; other people only if their nick!user@host is in Allowed masks. You need to be able to change the topic (usually channel operator).\n/msg *topic #channel add text works too.",
+  "author": "xBNC",
+  "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/topic",
+  "permissions": ["send", "raw"],
+  "settings": [
+    { "key": "channels", "type": "lines", "label": "Channels", "help": "Where !topic works, one per line. Empty: every channel.", "default": "" },
+    { "key": "allowed", "type": "lines", "label": "Allowed masks", "help": "Other people who may use !topic, one nick!user@host per line, with * and ?. For example *!*@staff.example.org. Empty: only you.", "default": "" },
+    { "key": "separator", "type": "text", "label": "Separator", "help": "Between the parts. Empty: |", "default": "|" },
+    { "key": "max_length", "type": "int", "label": "Longest topic", "help": "In bytes. Most servers allow 300 to 390.", "min": 80, "max": 390, "default": 300 },
+    { "key": "trigger", "type": "text", "label": "Extra command", "help": "!topic and !tema always work.", "default": "" },
+    { "key": "lang", "type": "text", "label": "Language of the answers", "help": "Empty: your language in xBNC. Or es / en.", "default": "" }
+  ],
+  "translations": {
+    "es": {
+      "name": "Tema por partes",
+      "description": "Un tema de canal hecho por partes: cambia una parte (un evento, una versión, un aviso) sin volver a escribir todo el tema, y deshaz.",
+      "usage": "En un canal: !tema poner texto (la base), !tema añadir texto (una parte nueva al final), !tema quitar 2 (quita la parte 2), !tema limpiar (quita las partes), !tema deshacer (el tema de antes del último cambio), !tema (muestra las partes). También !topic, con set, add, del, clear y undo.\nTú puedes usarlo siempre; otras personas solo si su nick!usuario@host está en Máscaras permitidas. Necesitas poder cambiar el tema (normalmente, ser operador del canal).\nTambién /msg *topic #canal añadir texto.",
+      "settings": {
+        "channels": { "label": "Canales", "help": "Dónde funciona !tema, uno por línea. Vacío: en todos los canales." },
+        "allowed": { "label": "Máscaras permitidas", "help": "Otras personas que pueden usar !tema, un nick!usuario@host por línea, con * y ?. Por ejemplo *!*@staff.ejemplo.org. Vacío: solo tú." },
+        "separator": { "label": "Separador", "help": "Entre las partes. Vacío: |" },
+        "max_length": { "label": "Tema más largo", "help": "En bytes. La mayoría de servidores admiten de 300 a 390." },
+        "trigger": { "label": "Comando adicional", "help": "!tema y !topic funcionan siempre." },
+        "lang": { "label": "Idioma de las respuestas", "help": "Vacío: tu idioma en xBNC. O es / en." }
+      }
+    }
+  }
+}

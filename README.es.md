@@ -6,7 +6,11 @@ Plugins para [xBNC](https://xbnc.org), el bouncer de IRC, que se instalan por se
 | --- | --- | --- |
 | [agenda](plugins/agenda) | Una agenda para cada canal, con avisos antes de cada evento: `!evento añadir 12/24 20:00 Cena`. | No |
 | [calc](plugins/calc) | Calculadora y conversor de unidades: `!calc 15% de 230`, `!calc 5 km en mi`. | No |
+| [currency](plugins/currency) | Conversor de monedas con los tipos de cambio diarios de los bancos centrales: `!fx 100 usd eur`. | api.frankfurter.dev |
 | [github](plugins/github) | La actividad de GitHub en tus canales y `!gh dueño/repo#12`. | api.github.com |
+| [topic](plugins/topic) | Un tema de canal por partes, con deshacer: `!tema añadir Reunión el viernes`. | No |
+| [wiki](plugins/wiki) | El comienzo de un artículo de Wikipedia: `!wiki Madrid`. | *.wikipedia.org |
+| [wordgames](plugins/wordgames) | Un juego de anagramas con puntos: `!anagrama`. | No |
 
 Los 18 plugins oficiales (trivial, encuestas, recordatorios, tiempo…) vienen con el propio xBNC, en [x-bnc/xbnc](https://github.com/x-bnc/xbnc).
 

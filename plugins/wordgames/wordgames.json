@@ -1,0 +1,30 @@
+{
+  "id": "wordgames",
+  "name": "Anagrams",
+  "version": "1.0.0",
+  "description": "An anagram game for your channels, with points: !anagram, and whoever writes the word first wins.",
+  "usage": "In a channel: !anagram starts a round (the letters of a word, mixed up); whoever writes the word first gets a point. !anagram hint gives the first letter, !anagram top shows the 5 best of the channel and !anagram stop ends the round (only you). In Spanish: !anagrama, pista, top, parar.\n/msg *wordgames top #channel, /msg *wordgames reset #channel.",
+  "author": "xBNC",
+  "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/wordgames",
+  "permissions": ["send", "timer"],
+  "timer_secs": 10,
+  "settings": [
+    { "key": "channels", "type": "lines", "label": "Channels", "help": "Where it can be played, one per line. Empty: every channel.", "default": "" },
+    { "key": "seconds", "type": "int", "label": "Seconds per round", "min": 20, "max": 300, "default": 60 },
+    { "key": "trigger", "type": "text", "label": "Extra command", "help": "!anagram and !anagrama always work.", "default": "" },
+    { "key": "lang", "type": "text", "label": "Language of the words and answers", "help": "Empty: your language in xBNC. Or es / en.", "default": "" }
+  ],
+  "translations": {
+    "es": {
+      "name": "Anagramas",
+      "description": "Un juego de anagramas para tus canales, con puntos: !anagrama, y gana quien escriba antes la palabra.",
+      "usage": "En un canal: !anagrama empieza una ronda (las letras de una palabra, desordenadas); quien escriba antes la palabra gana un punto. !anagrama pista da la primera letra, !anagrama top muestra los 5 mejores del canal y !anagrama parar termina la ronda (solo tú). En inglés: !anagram, hint, top, stop.\n/msg *wordgames top #canal, /msg *wordgames borrar #canal.",
+      "settings": {
+        "channels": { "label": "Canales", "help": "Dónde se puede jugar, uno por línea. Vacío: en todos los canales." },
+        "seconds": { "label": "Segundos por ronda" },
+        "trigger": { "label": "Comando adicional", "help": "!anagrama y !anagram funcionan siempre." },
+        "lang": { "label": "Idioma de las palabras y las respuestas", "help": "Vacío: tu idioma en xBNC. O es / en." }
+      }
+    }
+  }
+}
