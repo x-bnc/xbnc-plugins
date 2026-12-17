@@ -1,7 +1,7 @@
 {
   "id": "currency",
   "name": "Currency converter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Converts between more than 200 currencies with the daily rates of central banks: !fx 100 usd eur.",
   "usage": "In a channel or private message: !fx 100 usd eur, !fx 100 usd to eur, !fx 50 € to $, !fx usd (1 USD in your default currency). Also !currency and !cambio.\nCurrencies: 3-letter codes (EUR, USD, GBP, JPY, MXN, ARS…) or $ € £ ¥.\n/msg *currency 100 usd eur answers only to you.",
   "author": "xBNC",

@@ -207,10 +207,10 @@
     },
     {
       "id": "currency",
-      "version": "1.0.0",
-      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/currency-1.0.0.wasm",
-      "sha256": "a84862411b2752da61bec006b83fae5d6db3b91985895fa07a54d68280c25ee5",
-      "size": 36691,
+      "version": "1.0.1",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/currency-1.0.1.wasm",
+      "sha256": "d5d9d8a9d938918dbb5362bbbacd05d02a14524ef0bd7873c80d80e6cd974a12",
+      "size": 38562,
       "manifest": {
         "abi": 1,
         "author": "xBNC",
@@ -288,15 +288,15 @@
           }
         },
         "usage": "In a channel or private message: !fx 100 usd eur, !fx 100 usd to eur, !fx 50 € to $, !fx usd (1 USD in your default currency). Also !currency and !cambio.\nCurrencies: 3-letter codes (EUR, USD, GBP, JPY, MXN, ARS…) or $ € £ ¥.\n/msg *currency 100 usd eur answers only to you.",
-        "version": "1.0.0"
+        "version": "1.0.1"
       }
     },
     {
       "id": "github",
-      "version": "1.0.1",
-      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/github-1.0.1.wasm",
-      "sha256": "a520025cb49dfadd3f2b71b7e86b2fcb062e1777f7c87df8af2578ca76232018",
-      "size": 64073,
+      "version": "1.0.2",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/github-1.0.2.wasm",
+      "sha256": "4bf0c64f5bb1878cc71c2f86f1b900f5ce5704f300e30e42282eaa798559ab58",
+      "size": 65512,
       "manifest": {
         "abi": 1,
         "author": "xBNC",
@@ -449,7 +449,7 @@
           }
         },
         "usage": "Set the repositories in the panel: one per line, \"#channel owner/repo\". New releases, issues, pull requests and pushes are posted there.\nIn a channel or private message: !gh owner/repo (the repository), !gh owner/repo#12 (an issue or pull request), !gh #12 (in the channel's repository). Also !github.\n/msg *github list, /msg *github check, /msg *github owner/repo#12.",
-        "version": "1.0.1"
+        "version": "1.0.2"
       }
     },
     {
@@ -564,10 +564,10 @@
     },
     {
       "id": "wiki",
-      "version": "1.0.0",
-      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/wiki-1.0.0.wasm",
-      "sha256": "b3dd252949bce7652f9f9c34564c2c2e9715133433875bd9ca3b9dd286672e5b",
-      "size": 22771,
+      "version": "1.0.1",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/wiki-1.0.1.wasm",
+      "sha256": "8326fcb827b0ad4d956d9da04a27f94764c07a3368a7a41c20ab2dc139806873",
+      "size": 25451,
       "manifest": {
         "abi": 1,
         "author": "xBNC",
@@ -645,7 +645,7 @@
           }
         },
         "usage": "In a channel or private message: !wiki Madrid, !wiki rust programming language. Also !wp.\n!wiki es:Madrid searches the Wikipedia of another language (en, es, pt, fr, de, it, ca, eu, gl…).\n/msg *wiki Madrid answers only to you.",
-        "version": "1.0.0"
+        "version": "1.0.1"
       }
     },
     {

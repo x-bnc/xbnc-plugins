@@ -107,3 +107,27 @@ fn usage_flood_and_private_messages() {
     assert!(q.say("bob", "bob", "!wiki Paris").actions.is_empty());
     assert!(q.say("bob", "#xbnc", "!wikipedia Paris").actions.is_empty());
 }
+
+/// The first time, before a superadministrator approves the site, xBNC
+/// refuses the request: the plugin says so, with the details only for you.
+#[test]
+fn an_unapproved_site_is_explained() {
+    let mut p = Plug::new("wiki", "es", cfg(""));
+    let (id, _) = ask(&mut p, "!wiki Madrid");
+    let out = p.send(json!({"event": "http", "id": id, "status": 0, "body": "",
+        "error": "es.wikipedia.org is not an approved domain for this plugin"}));
+    match &out.actions[..] {
+        [Action::Tell(t), Action::Privmsg { target, text }] => {
+            assert!(t.starts_with("Falta aprobar el sitio *.wikipedia.org"), "{t}");
+            assert_eq!(target, "#xbnc");
+            assert_eq!(text, "Wikipedia todavía no está activada en este bouncer.");
+        }
+        other => panic!("{other:?}"),
+    }
+    // Another failure: the channel gets the short answer, you the reason.
+    let mut p = Plug::new("wiki", "en", cfg(""));
+    let (id, _) = ask(&mut p, "!wiki Madrid");
+    let out = p.send(json!({"event": "http", "id": id, "status": 0, "body": "", "error": "connection timed out"}));
+    assert_eq!(messages_to(&out, "#xbnc"), vec!["Wikipedia is not answering right now."]);
+    assert!(out.actions.iter().any(|a| matches!(a, Action::Tell(t) if t == "Wikipedia: connection timed out")));
+}

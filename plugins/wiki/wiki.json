@@ -1,7 +1,7 @@
 {
   "id": "wiki",
   "name": "Wikipedia",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The start of a Wikipedia article in your channels: !wiki Madrid.",
   "usage": "In a channel or private message: !wiki Madrid, !wiki rust programming language. Also !wp.\n!wiki es:Madrid searches the Wikipedia of another language (en, es, pt, fr, de, it, ca, eu, gl…).\n/msg *wiki Madrid answers only to you.",
   "author": "xBNC",

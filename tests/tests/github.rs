@@ -179,3 +179,21 @@ fn errors_list_and_rate_limit_in_channels() {
     assert!(p.say("bob", "bob", "!gh x-bnc/xbnc").actions.is_empty());
     assert!(p.command("hello")[0].starts_with("GitHub activity in your channels"));
 }
+
+/// The first time, before a superadministrator approves the site.
+#[test]
+fn an_unapproved_site_is_explained() {
+    let mut p = Plug::new("github", "en", cfg());
+    let out = p.say("bob", "#xbnc", "!gh x-bnc/xbnc");
+    let (id, _) = requests(&out)[0].clone();
+    let out = p.send(json!({"event": "http", "id": id, "status": 0, "body": "",
+        "error": "api.github.com is not an approved domain for this plugin"}));
+    match &out.actions[..] {
+        [Action::Tell(t), Action::Privmsg { target, text }] => {
+            assert!(t.starts_with("The site api.github.com is not approved yet"), "{t}");
+            assert_eq!(target, "#xbnc");
+            assert_eq!(text, "GitHub is not turned on in this bouncer yet.");
+        }
+        other => panic!("{other:?}"),
+    }
+}

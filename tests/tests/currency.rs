@@ -112,3 +112,20 @@ fn channels_are_not_flooded_and_private_messages() {
     let mut q = Plug::new("currency", "en", json!({"to": "EUR", "in_queries": true, "trigger": "!money", "lang": ""}));
     assert_eq!(requests(&q.say("bob", "#xbnc", "!money 1 usd")).len(), 1);
 }
+
+/// The first time, before a superadministrator approves the site.
+#[test]
+fn an_unapproved_site_is_explained() {
+    let mut p = Plug::new("currency", "en", cfg("EUR"));
+    let (id, _) = ask(&mut p, "!fx 1 usd eur");
+    let out = p.send(json!({"event": "http", "id": id, "status": 0, "body": "",
+        "error": "api.frankfurter.dev is not an approved domain for this plugin"}));
+    match &out.actions[..] {
+        [Action::Tell(t), Action::Privmsg { target, text }] => {
+            assert!(t.starts_with("The site api.frankfurter.dev is not approved yet"), "{t}");
+            assert_eq!(target, "#xbnc");
+            assert_eq!(text, "The currency converter is not turned on in this bouncer yet.");
+        }
+        other => panic!("{other:?}"),
+    }
+}

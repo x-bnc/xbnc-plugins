@@ -33,6 +33,8 @@ static int k_next;
 #define KEEP_MS (60 * 60000)
 
 static xbnc_i64 LAST_CMD;
+/* Why the last request failed before reaching the service (from xBNC). */
+static char ERR[200];
 
 /* ---------------------------------------------------------------- numbers */
 
@@ -320,6 +322,18 @@ static void on_rate(int slot, int status, xbnc_span body, xbnc_i64 now) {
         say_to(to_user, target);
         return;
     }
+    if (status == 0 && xbnc_find_ci(ERR, "not an approved domain")) {
+        /* The first use: a superadministrator has not approved the site. */
+        u_say2("Falta aprobar el sitio api.frankfurter.dev: un superadministrador lo hace en el panel, en Plugins \xe2\x86\x92 Conversor de monedas \xe2\x86\x92 Sitios a los que puede conectarse.",
+               "The site api.frankfurter.dev is not approved yet: a superadministrator does it in the panel, in Plugins \xe2\x86\x92 Currency converter \xe2\x86\x92 Sites it may connect to.");
+        xbnc_tell(u_out);
+        if (!to_user) {
+            u_reset();
+            u_say2("El conversor de monedas todav\xc3\xad" "a no est\xc3\xa1 activado en este bouncer.", "The currency converter is not turned on in this bouncer yet.");
+            xbnc_privmsg(target, u_out);
+        }
+        return;
+    }
     int ok = 0;
     double rate = status == 200 ? json_num(xbnc_field(body, "rate"), &ok) : 0;
     if (!ok || rate <= 0) {
@@ -327,6 +341,12 @@ static void on_rate(int slot, int status, xbnc_span body, xbnc_i64 now) {
         if (status) { u_say(" ("); u_sayn(status); u_say(")"); }
         u_say(".");
         say_to(to_user, target);
+        /* The reason, only for you. */
+        if (!status && ERR[0] && !to_user) {
+            u_reset();
+            u_say("Frankfurter: "); u_say(ERR);
+            xbnc_tell(u_out);
+        }
         return;
     }
     char date[16];
@@ -356,6 +376,8 @@ void on_event(const xbnc_event *ev) {
         C_USED[slot] = 0;
         int status = (int)xbnc_int(xbnc_field(ev->json, "status"), 0);
         int got = xbnc_get(ev, "body", body, sizeof body);
+        ERR[0] = 0;
+        xbnc_get(ev, "error", ERR, sizeof ERR);
         xbnc_span json = {body, got > 0 ? (xbnc_u32)got : 0};
         on_rate(slot, status, json, now);
         return;

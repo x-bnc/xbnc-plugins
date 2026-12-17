@@ -22,6 +22,8 @@ static char C_WHAT[SLOTS][120];
 static int C_USER[SLOTS], C_USED[SLOTS];
 static xbnc_i64 C_AT[SLOTS];
 static xbnc_i64 LAST_CMD;
+/* Why the last request failed before reaching Wikipedia (from xBNC). */
+static char ERR[200];
 
 /* xBNC sends plugin lines of up to 400 bytes: the title, the extract and
  * the link share them. */
@@ -134,11 +136,29 @@ static void on_answer(int slot, int status, xbnc_span body) {
     int to_user = C_USER[slot];
     const char *target = C_TARGET[slot];
     u_reset();
+    if (status == 0 && xbnc_find_ci(ERR, "not an approved domain")) {
+        /* The first use: a superadministrator has not approved the site. */
+        u_say2("Falta aprobar el sitio *.wikipedia.org: un superadministrador lo hace en el panel, en Plugins \xe2\x86\x92 Wikipedia \xe2\x86\x92 Sitios a los que puede conectarse.",
+               "The site *.wikipedia.org is not approved yet: a superadministrator does it in the panel, in Plugins \xe2\x86\x92 Wikipedia \xe2\x86\x92 Sites it may connect to.");
+        xbnc_tell(u_out);
+        if (!to_user) {
+            u_reset();
+            u_say2("Wikipedia todav\xc3\xad" "a no est\xc3\xa1 activada en este bouncer.", "Wikipedia is not turned on in this bouncer yet.");
+            xbnc_privmsg(target, u_out);
+        }
+        return;
+    }
     if (status != 200) {
         u_say2("Wikipedia no responde ahora mismo", "Wikipedia is not answering right now");
         if (status) { u_say(" ("); u_sayn(status); u_say(")"); }
         u_say(".");
         say_to(to_user, target);
+        /* The reason, only for you. */
+        if (!status && ERR[0] && !to_user) {
+            u_reset();
+            u_say("Wikipedia: "); u_say(ERR);
+            xbnc_tell(u_out);
+        }
         return;
     }
     xbnc_u32 pos = 0;
@@ -182,6 +202,8 @@ void on_event(const xbnc_event *ev) {
         C_USED[slot] = 0;
         int status = (int)xbnc_int(xbnc_field(ev->json, "status"), 0);
         int got = xbnc_get(ev, "body", body, sizeof body);
+        ERR[0] = 0;
+        xbnc_get(ev, "error", ERR, sizeof ERR);
         xbnc_span json = {body, got > 0 ? (xbnc_u32)got : 0};
         on_answer(slot, status, json);
         return;

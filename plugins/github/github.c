@@ -46,6 +46,8 @@ static int C_USED[SLOTS];
 static xbnc_i64 C_AT[SLOTS];
 static xbnc_i64 LAST_CMD;   /* rate limit for commands */
 static xbnc_i64 LIMITED_UNTIL; /* GitHub said "too many queries" */
+/* Why the last request failed before reaching GitHub (from xBNC). */
+static char ERR[200];
 
 static int isd(char c) { return c >= '0' && c <= '9'; }
 
@@ -289,6 +291,18 @@ static void cmd_answer(int slot, const char *text) {
 static void on_command_reply(int slot, int status, xbnc_span body_json) {
     const char *what = C_WHAT[slot];
     u_reset();
+    if (status == 0 && xbnc_find_ci(ERR, "not an approved domain")) {
+        /* The first use: a superadministrator has not approved the site. */
+        u_say2("Falta aprobar el sitio api.github.com: un superadministrador lo hace en el panel, en Plugins \xe2\x86\x92 GitHub \xe2\x86\x92 Sitios a los que puede conectarse.",
+               "The site api.github.com is not approved yet: a superadministrator does it in the panel, in Plugins \xe2\x86\x92 GitHub \xe2\x86\x92 Sites it may connect to.");
+        xbnc_tell(u_out);
+        if (!C_USER[slot]) {
+            u_reset();
+            u_say2("GitHub todav\xc3\xad" "a no est\xc3\xa1 activado en este bouncer.", "GitHub is not turned on in this bouncer yet.");
+            xbnc_privmsg(C_TARGET[slot], u_out);
+        }
+        return;
+    }
     if (status == 404) {
         u_say2("No encuentro ", "Can't find ");
         u_say(what);
@@ -428,6 +442,8 @@ void on_event(const xbnc_event *ev) {
         if (status == 403 || status == 429) LIMITED_UNTIL = now + 10 * 60000;
         int k = (int)u_atoi(id + 1);
         int got = xbnc_get(ev, "body", body, sizeof body);
+        ERR[0] = 0;
+        xbnc_get(ev, "error", ERR, sizeof ERR);
         xbnc_span json = {body, got > 0 ? (xbnc_u32)got : 0};
         if (id[0] == 'c') {
             if (k < 0 || k >= SLOTS || !C_USED[k]) return;
