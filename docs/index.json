@@ -731,6 +731,120 @@
         "usage": "In a channel: !anagram starts a round (the letters of a word, mixed up); whoever writes the word first gets a point. !anagram hint gives the first letter, !anagram top shows the 5 best of the channel and !anagram stop ends the round (only you). In Spanish: !anagrama, pista, top, parar.\n/msg *wordgames top #channel, /msg *wordgames reset #channel.",
         "version": "1.0.0"
       }
+    },
+    {
+      "id": "xbnchelp",
+      "version": "1.0.0",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/xbnchelp-1.0.0.wasm",
+      "sha256": "743122c834cb99f32e901925ee840edaa79fef1b98ed08b9b363c56e3354cdbd",
+      "size": 506094,
+      "manifest": {
+        "abi": 1,
+        "author": "xBNC",
+        "description": "Answers questions about xBNC with a short text of the xBNC wiki and the link to it: !xbnc how do I update?",
+        "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/xbnchelp",
+        "http_domains": [
+          "xbnc.org"
+        ],
+        "id": "xbnchelp",
+        "name": "xBNC help",
+        "permissions": [
+          "send",
+          "timer",
+          "http"
+        ],
+        "settings": [
+          {
+            "default": "",
+            "help": "Where !xbnc works, one per line. Empty: every channel.",
+            "key": "channels",
+            "label": "Channels",
+            "max": null,
+            "min": null,
+            "type": "lines"
+          },
+          {
+            "default": true,
+            "help": "",
+            "key": "in_queries",
+            "label": "Answer in private messages",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": false,
+            "help": "A message in a channel that mentions xBNC and ends with a question mark is answered when the wiki has a clear answer, at most once a minute.",
+            "key": "auto",
+            "label": "Answer questions about xBNC without !xbnc",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": true,
+            "help": "Once a day it downloads the current index of the wiki from xbnc.org. Off: it only uses the copy it brings.",
+            "key": "update",
+            "label": "Keep up to date with the wiki",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": "",
+            "help": "!xbnc always works.",
+            "key": "trigger",
+            "label": "Extra command",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": "",
+            "help": "Empty: the language of the question. Or es / en.",
+            "key": "lang",
+            "label": "Language of the answers",
+            "max": null,
+            "min": null,
+            "type": "text"
+          }
+        ],
+        "timer_secs": 60,
+        "translations": {
+          "es": {
+            "description": "Responde preguntas sobre xBNC con un texto breve de la wiki de xBNC y su enlace: !xbnc ¿cómo actualizo?",
+            "name": "Ayuda de xBNC",
+            "settings": {
+              "auto": {
+                "help": "Un mensaje en un canal que nombra xBNC y termina con interrogación se responde cuando la wiki tiene una respuesta clara, como mucho una vez por minuto.",
+                "label": "Responder preguntas sobre xBNC sin !xbnc"
+              },
+              "channels": {
+                "help": "Dónde funciona !xbnc, uno por línea. Vacío: en todos.",
+                "label": "Canales"
+              },
+              "in_queries": {
+                "label": "Responder en privados"
+              },
+              "lang": {
+                "help": "Vacío: el idioma de la pregunta. O es / en.",
+                "label": "Idioma de las respuestas"
+              },
+              "trigger": {
+                "help": "!xbnc funciona siempre.",
+                "label": "Comando adicional"
+              },
+              "update": {
+                "help": "Una vez al día descarga de xbnc.org el índice actual de la wiki. Desactivado: solo usa la copia que trae.",
+                "label": "Mantenerse al día con la wiki"
+              }
+            },
+            "usage": "En un canal o privado: !xbnc y tu pregunta, en español o en inglés: !xbnc ¿cómo actualizo?, !xbnc olvidé mi contraseña. Responde con un texto de la wiki y el enlace al sitio donde se explica, o dice que no lo encuentra.\n/msg *xbnchelp copias de seguridad te responde solo a ti. /msg *xbnchelp version muestra la versión de la wiki que usa."
+          }
+        },
+        "usage": "In a channel or private message: !xbnc and your question, in English or Spanish: !xbnc how do I update?, !xbnc forgot my password. It answers with a text of the wiki and the link to the place where it is explained, or says it cannot find it.\n/msg *xbnchelp backups answers only to you. /msg *xbnchelp version shows the version of the wiki it uses.",
+        "version": "1.0.0"
+      }
     }
   ]
 }

@@ -11,6 +11,7 @@ Plugins for [xBNC](https://xbnc.org), the IRC bouncer, that are installed separa
 | [topic](plugins/topic) | A channel topic made of parts, with undo: `!topic add Meeting on Friday`. | No |
 | [wiki](plugins/wiki) | The start of a Wikipedia article: `!wiki Madrid`. | *.wikipedia.org |
 | [wordgames](plugins/wordgames) | An anagram game with points: `!anagram`. | No |
+| [xbnchelp](plugins/xbnchelp) | Answers questions about xBNC with a text of the xBNC wiki and its link: `!xbnc how do I update?`. | xbnc.org (optional) |
 
 The 18 official plugins (trivia, polls, reminders, weather…) come with xBNC itself, in [x-bnc/xbnc](https://github.com/x-bnc/xbnc).
 

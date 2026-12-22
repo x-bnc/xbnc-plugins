@@ -11,6 +11,7 @@ Plugins para [xBNC](https://xbnc.org), el bouncer de IRC, que se instalan por se
 | [topic](plugins/topic) | Un tema de canal por partes, con deshacer: `!tema añadir Reunión el viernes`. | No |
 | [wiki](plugins/wiki) | El comienzo de un artículo de Wikipedia: `!wiki Madrid`. | *.wikipedia.org |
 | [wordgames](plugins/wordgames) | Un juego de anagramas con puntos: `!anagrama`. | No |
+| [xbnchelp](plugins/xbnchelp) | Responde preguntas sobre xBNC con un texto de la wiki de xBNC y su enlace: `!xbnc ¿cómo actualizo?`. | xbnc.org (opcional) |
 
 Los 18 plugins oficiales (trivial, encuestas, recordatorios, tiempo…) vienen con el propio xBNC, en [x-bnc/xbnc](https://github.com/x-bnc/xbnc).
 

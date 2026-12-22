@@ -1,0 +1,35 @@
+{
+  "id": "xbnchelp",
+  "name": "xBNC help",
+  "version": "1.0.0",
+  "description": "Answers questions about xBNC with a short text of the xBNC wiki and the link to it: !xbnc how do I update?",
+  "usage": "In a channel or private message: !xbnc and your question, in English or Spanish: !xbnc how do I update?, !xbnc forgot my password. It answers with a text of the wiki and the link to the place where it is explained, or says it cannot find it.\n/msg *xbnchelp backups answers only to you. /msg *xbnchelp version shows the version of the wiki it uses.",
+  "author": "xBNC",
+  "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/xbnchelp",
+  "permissions": ["send", "timer", "http"],
+  "http_domains": ["xbnc.org"],
+  "timer_secs": 60,
+  "settings": [
+    { "key": "channels", "type": "lines", "label": "Channels", "help": "Where !xbnc works, one per line. Empty: every channel.", "default": "" },
+    { "key": "in_queries", "type": "bool", "label": "Answer in private messages", "default": true },
+    { "key": "auto", "type": "bool", "label": "Answer questions about xBNC without !xbnc", "help": "A message in a channel that mentions xBNC and ends with a question mark is answered when the wiki has a clear answer, at most once a minute.", "default": false },
+    { "key": "update", "type": "bool", "label": "Keep up to date with the wiki", "help": "Once a day it downloads the current index of the wiki from xbnc.org. Off: it only uses the copy it brings.", "default": true },
+    { "key": "trigger", "type": "text", "label": "Extra command", "help": "!xbnc always works.", "default": "" },
+    { "key": "lang", "type": "text", "label": "Language of the answers", "help": "Empty: the language of the question. Or es / en.", "default": "" }
+  ],
+  "translations": {
+    "es": {
+      "name": "Ayuda de xBNC",
+      "description": "Responde preguntas sobre xBNC con un texto breve de la wiki de xBNC y su enlace: !xbnc ¿cómo actualizo?",
+      "usage": "En un canal o privado: !xbnc y tu pregunta, en español o en inglés: !xbnc ¿cómo actualizo?, !xbnc olvidé mi contraseña. Responde con un texto de la wiki y el enlace al sitio donde se explica, o dice que no lo encuentra.\n/msg *xbnchelp copias de seguridad te responde solo a ti. /msg *xbnchelp version muestra la versión de la wiki que usa.",
+      "settings": {
+        "channels": { "label": "Canales", "help": "Dónde funciona !xbnc, uno por línea. Vacío: en todos." },
+        "in_queries": { "label": "Responder en privados" },
+        "auto": { "label": "Responder preguntas sobre xBNC sin !xbnc", "help": "Un mensaje en un canal que nombra xBNC y termina con interrogación se responde cuando la wiki tiene una respuesta clara, como mucho una vez por minuto." },
+        "update": { "label": "Mantenerse al día con la wiki", "help": "Una vez al día descarga de xbnc.org el índice actual de la wiki. Desactivado: solo usa la copia que trae." },
+        "trigger": { "label": "Comando adicional", "help": "!xbnc funciona siempre." },
+        "lang": { "label": "Idioma de las respuestas", "help": "Vacío: el idioma de la pregunta. O es / en." }
+      }
+    }
+  }
+}

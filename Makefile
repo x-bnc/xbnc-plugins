@@ -20,7 +20,7 @@ HEADERS = sdk/xbnc_plugin.h sdk/xbnc_util.h common/xp.h
 all: $(WASM)
 
 .SECONDEXPANSION:
-dist/%.wasm: plugins/$$*/$$*.c plugins/$$*/$$*.json $(HEADERS) | deps
+dist/%.wasm: plugins/$$*/$$*.c plugins/$$*/$$*.json $$(wildcard plugins/$$*/*.h) $(HEADERS) | deps
 	@mkdir -p dist
 	$(CC) $(CFLAGS) -o dist/$*.raw.wasm plugins/$*/$*.c
 	$(XBNCD) plugin pack dist/$*.raw.wasm plugins/$*/$*.json -o $@
