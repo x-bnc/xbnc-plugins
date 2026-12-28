@@ -56,6 +56,12 @@ public_key = &quot;PqLqMXbfRHqwhlo+TEdXR5hY3Q1DHu3tkJrGSlXfiI4=&quot;</pre>
 <p class="sites">Connects to: api.github.com</p><p class="links"><a href="https://x-bnc.github.io/xbnc-plugins/plugins/github-1.0.2.wasm">Download github.wasm</a> · <a href="https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/github">Source</a></p>
 </article>
 <article>
+<h3>Help queue <span class="v">1.0.0</span></h3>
+<p>A help queue for support channels: !helpme puts people in line, the channel operators are told, and helpers take them in order with !next.</p>
+<p class="usage">In the channel: !helpme [reason] joins the queue (also !ayuda), !queue shows it, !cancel leaves it.<br>Helpers (you, and the masks in Helpers): !next (the first in line), !take nick (someone in particular), !done nick (finished).<br>Whoever leaves the channel, is kicked or quits leaves the queue, and nick changes are followed.<br>/msg *helpdesk shows the queues; /msg *helpdesk clear #channel empties one.</p>
+<p class="links"><a href="https://x-bnc.github.io/xbnc-plugins/plugins/helpdesk-1.0.0.wasm">Download helpdesk.wasm</a> · <a href="https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/helpdesk">Source</a></p>
+</article>
+<article>
 <h3>Topic in parts <span class="v">1.0.0</span></h3>
 <p>A channel topic made of parts: change one part (an event, a version, a notice) without retyping the whole topic, and undo.</p>
 <p class="usage">In a channel: !topic set text (the base), !topic add text (a new part at the end), !topic del 2 (removes part 2), !topic clear (removes the parts), !topic undo (the topic before the last change), !topic (shows the parts). Also !tema, with poner, añadir, quitar, limpiar and deshacer.<br>You can always use it; other people only if their nick!user@host is in Allowed masks. You need to be able to change the topic (usually channel operator).<br>/msg *topic #channel add text works too.</p>
@@ -111,6 +117,12 @@ public_key = &quot;PqLqMXbfRHqwhlo+TEdXR5hY3Q1DHu3tkJrGSlXfiI4=&quot;</pre>
 <p>La actividad de GitHub en tus canales (versiones, issues, pull requests, commits) y !gh dueño/repo#12 para ver un repositorio, una issue o un pull request.</p>
 <p class="usage">Configura los repositorios en el panel: uno por línea, «#canal dueño/repo». Allí se publican las versiones nuevas, las issues, los pull requests y los commits.<br>En un canal o privado: !gh dueño/repo (el repositorio), !gh dueño/repo#12 (una issue o pull request), !gh #12 (en el repositorio del canal). También !github.<br>/msg *github list, /msg *github check, /msg *github dueño/repo#12.</p>
 <p class="sites">Se conecta a: api.github.com</p><p class="links"><a href="https://x-bnc.github.io/xbnc-plugins/plugins/github-1.0.2.wasm">Descargar github.wasm</a> · <a href="https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/github">Código</a></p>
+</article>
+<article>
+<h3>Cola de ayuda <span class="v">1.0.0</span></h3>
+<p>Una cola de ayuda para canales de soporte: !ayuda pone a la gente en la cola, se avisa a los operadores del canal y los ayudantes los atienden en orden con !siguiente.</p>
+<p class="usage">En el canal: !ayuda [motivo] entra en la cola (también !helpme), !cola la muestra, !cancelar sale de ella.<br>Ayudantes (tú y las máscaras de Ayudantes): !siguiente (el primero de la cola), !atender nick (alguien en concreto), !hecho nick (terminado).<br>Quien sale del canal, es expulsado o se desconecta sale de la cola, y se siguen los cambios de nick.<br>/msg *helpdesk muestra las colas; /msg *helpdesk vaciar #canal vacía una.</p>
+<p class="links"><a href="https://x-bnc.github.io/xbnc-plugins/plugins/helpdesk-1.0.0.wasm">Descargar helpdesk.wasm</a> · <a href="https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/helpdesk">Código</a></p>
 </article>
 <article>
 <h3>Tema por partes <span class="v">1.0.0</span></h3>

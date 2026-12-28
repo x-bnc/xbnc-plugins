@@ -453,6 +453,157 @@
       }
     },
     {
+      "id": "helpdesk",
+      "version": "1.0.0",
+      "url": "https://x-bnc.github.io/xbnc-plugins/plugins/helpdesk-1.0.0.wasm",
+      "sha256": "675d311abb628b86bec724cdfd80b131c69047cbe6841dbf44a05f74831f727a",
+      "size": 47963,
+      "manifest": {
+        "abi": 1,
+        "author": "xBNC",
+        "description": "A help queue for support channels: !helpme puts people in line, the channel operators are told, and helpers take them in order with !next.",
+        "homepage": "https://github.com/x-bnc/xbnc-plugins/tree/main/plugins/helpdesk",
+        "id": "helpdesk",
+        "name": "Help queue",
+        "permissions": [
+          "send",
+          "raw",
+          "timer",
+          "presence"
+        ],
+        "settings": [
+          {
+            "default": "",
+            "help": "Where the queue works, one per line. It does nothing until you list some.",
+            "key": "channels",
+            "label": "Support channels",
+            "max": null,
+            "min": null,
+            "type": "lines"
+          },
+          {
+            "default": "",
+            "help": "Full masks such as *!*@staff.example.org, one per line (a nick alone is not enough: anyone can take a nick). You are always a helper.",
+            "key": "helpers",
+            "label": "Helpers",
+            "max": null,
+            "min": null,
+            "type": "lines"
+          },
+          {
+            "default": "ops",
+            "help": "ops: a notice to the channel operators (@#channel). channel: a message in the channel. none: nothing.",
+            "key": "notify",
+            "label": "How to tell the helpers",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": false,
+            "help": "+v with !next and !take, -v with !done (you need to be a channel operator).",
+            "key": "voice",
+            "label": "Give voice while being helped",
+            "max": null,
+            "min": null,
+            "type": "bool"
+          },
+          {
+            "default": 20,
+            "help": "Per channel.",
+            "key": "max_queue",
+            "label": "People in the queue at most",
+            "max": 30,
+            "min": 1,
+            "type": "int"
+          },
+          {
+            "default": 60,
+            "help": "Whoever waits longer leaves the queue. 0: never.",
+            "key": "max_wait",
+            "label": "Leave the queue after (minutes)",
+            "max": 1440,
+            "min": 0,
+            "type": "int"
+          },
+          {
+            "default": 10,
+            "help": "While people wait, the queue is shown again to the helpers. 0: never.",
+            "key": "remind",
+            "label": "Remind the helpers every (minutes)",
+            "max": 240,
+            "min": 0,
+            "type": "int"
+          },
+          {
+            "default": "",
+            "help": "Another command to join the queue besides !helpme and !ayuda, such as !support.",
+            "key": "trigger",
+            "label": "Extra command",
+            "max": null,
+            "min": null,
+            "type": "text"
+          },
+          {
+            "default": "",
+            "help": "Empty: your language in xBNC. Or es / en.",
+            "key": "lang",
+            "label": "Language of the answers",
+            "max": null,
+            "min": null,
+            "type": "text"
+          }
+        ],
+        "translations": {
+          "es": {
+            "description": "Una cola de ayuda para canales de soporte: !ayuda pone a la gente en la cola, se avisa a los operadores del canal y los ayudantes los atienden en orden con !siguiente.",
+            "name": "Cola de ayuda",
+            "settings": {
+              "channels": {
+                "help": "Donde funciona la cola, uno por línea. No hace nada hasta que pongas alguno.",
+                "label": "Canales de soporte"
+              },
+              "helpers": {
+                "help": "Máscaras completas como *!*@staff.example.org, una por línea (no basta un nick: cualquiera puede ponerse un nick). Tú siempre eres ayudante.",
+                "label": "Ayudantes"
+              },
+              "lang": {
+                "help": "Vacío: tu idioma en xBNC. O es / en.",
+                "label": "Idioma de las respuestas"
+              },
+              "max_queue": {
+                "help": "Por canal.",
+                "label": "Personas en la cola como máximo"
+              },
+              "max_wait": {
+                "help": "Quien espera más sale de la cola. 0: nunca.",
+                "label": "Salir de la cola tras (minutos)"
+              },
+              "notify": {
+                "help": "ops: un aviso a los operadores del canal (@#canal). channel: un mensaje en el canal. none: nada.",
+                "label": "Cómo avisar a los ayudantes"
+              },
+              "remind": {
+                "help": "Mientras haya gente esperando, se vuelve a mostrar la cola a los ayudantes. 0: nunca.",
+                "label": "Recordar a los ayudantes cada (minutos)"
+              },
+              "trigger": {
+                "help": "Otro comando para entrar en la cola además de !ayuda y !helpme, como !soporte.",
+                "label": "Comando extra"
+              },
+              "voice": {
+                "help": "+v con !siguiente y !atender, -v con !hecho (tienes que ser operador del canal).",
+                "label": "Dar voz mientras se le atiende"
+              }
+            },
+            "usage": "En el canal: !ayuda [motivo] entra en la cola (también !helpme), !cola la muestra, !cancelar sale de ella.\nAyudantes (tú y las máscaras de Ayudantes): !siguiente (el primero de la cola), !atender nick (alguien en concreto), !hecho nick (terminado).\nQuien sale del canal, es expulsado o se desconecta sale de la cola, y se siguen los cambios de nick.\n/msg *helpdesk muestra las colas; /msg *helpdesk vaciar #canal vacía una."
+          }
+        },
+        "usage": "In the channel: !helpme [reason] joins the queue (also !ayuda), !queue shows it, !cancel leaves it.\nHelpers (you, and the masks in Helpers): !next (the first in line), !take nick (someone in particular), !done nick (finished).\nWhoever leaves the channel, is kicked or quits leaves the queue, and nick changes are followed.\n/msg *helpdesk shows the queues; /msg *helpdesk clear #channel empties one.",
+        "version": "1.0.0"
+      }
+    },
+    {
       "id": "topic",
       "version": "1.0.0",
       "url": "https://x-bnc.github.io/xbnc-plugins/plugins/topic-1.0.0.wasm",

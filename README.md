@@ -8,6 +8,7 @@ Plugins for [xBNC](https://xbnc.org), the IRC bouncer, that are installed separa
 | [calc](plugins/calc) | Calculator and unit converter: `!calc 15% of 230`, `!calc 5 km in mi`. | No |
 | [currency](plugins/currency) | Currency converter with the daily rates of central banks: `!fx 100 usd eur`. | api.frankfurter.dev |
 | [github](plugins/github) | GitHub activity in your channels and `!gh owner/repo#12`. | api.github.com |
+| [helpdesk](plugins/helpdesk) | A help queue for support channels: `!helpme`, and helpers take people in order with `!next`. | No |
 | [topic](plugins/topic) | A channel topic made of parts, with undo: `!topic add Meeting on Friday`. | No |
 | [wiki](plugins/wiki) | The start of a Wikipedia article: `!wiki Madrid`. | *.wikipedia.org |
 | [wordgames](plugins/wordgames) | An anagram game with points: `!anagram`. | No |
